@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: ai-soc-analyst
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /healthz
+    envVars:
+      - key: AI_SOC_DATABASE_PATH
+        value: /tmp/ai_soc_analyst.db
+      - key: ALLOWED_ORIGINS
+        value: "*"
